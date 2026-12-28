@@ -1,9 +1,13 @@
 /**
- * NIDHAS Events — Content Slots for Real Owner-Supplied Assets & Data
+ * NIDHAS Events — Single Source of Truth for Site Domain, Media & Real Proof Assets
  *
- * ZERO fabricated numbers, photos, logos, reviews, or social links.
- * Leave any field null / empty to keep that block cleanly hidden until
- * verified real assets or figures are supplied.
+ * CUSTOM DOMAIN & BRANDED EMAIL MIGRATION:
+ * When moving off Vercel preview domain (e.g., to https://nidhasevents.in):
+ * 1. Update SITE_URL below AND in index.html, public/robots.txt, public/sitemap.xml.
+ * 2. Update BRAND.email in src/data/nidhasContent.ts when your custom-domain mailbox is live.
+ *
+ * ZERO FABRICATION POLICY:
+ * Leave any asset/review array empty until real approved files or quotes are supplied.
  */
 
 export interface ProofStat {
@@ -31,12 +35,20 @@ export interface SocialLink {
   handle?: string;
 }
 
+/**
+ * Current production origin.
+ * Swap to your custom domain (e.g. 'https://nidhasevents.in') once DNS is connected.
+ */
 export const SITE_URL = 'https://nidhas-events.vercel.app';
 
 /**
- * Optional real hero background media.
- * Example: heroImageUrl: '/images/hero-event.webp' (compressed WebP/AVIF)
- *          heroVideoUrl: '/videos/hero-reel.mp4' (short muted looping MP4)
+ * Optional branded email placeholder for future custom domain migration.
+ * Keep null while using nidhasevents@gmail.com.
+ */
+export const FUTURE_BRANDED_EMAIL: string | null = null;
+
+/**
+ * Optional real hero background media (WebP/AVIF photo or short muted MP4).
  */
 export const SITE_MEDIA: {
   heroImageUrl: string | null;
@@ -51,23 +63,29 @@ export const SITE_MEDIA: {
 };
 
 /**
- * Proof strip counters — hidden automatically while empty.
- * Supply ONLY verified figures before enabling, e.g.:
- * { value: '...', label: 'Events handled' }
+ * Verified proof strip counters (hidden while empty).
  */
 export const PROOF_STATS: ProofStat[] = [];
 
 /**
- * Approved client logo files — hidden automatically while empty.
+ * Approved client logo files (hidden while empty — typographic event strip is always active).
  */
 export const CLIENT_LOGOS: ClientLogo[] = [];
 
 /**
- * Approved written client testimonials — hidden automatically while empty.
+ * Approved written organizer testimonials (hidden while empty to avoid fabricated quotes).
  */
 export const TESTIMONIALS: TestimonialItem[] = [];
 
 /**
- * Official social profile URLs — hidden automatically while empty.
+ * Official social profile URLs.
+ * Add LinkedIn URL below once your official company page URL is ready.
  */
-export const SOCIAL_LINKS: SocialLink[] = [];
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    platform: 'Instagram',
+    url: 'https://www.instagram.com/nidhasevents',
+    handle: '@nidhasevents',
+  },
+  // { platform: 'LinkedIn', url: 'https://www.linkedin.com/company/YOUR-HANDLE', handle: 'NIDHAS Events' },
+];

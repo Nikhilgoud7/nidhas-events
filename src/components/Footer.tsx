@@ -1,7 +1,24 @@
 import React from 'react';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  ExternalLink,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
 import { BRAND } from '../data/nidhasContent';
-import { SOCIAL_LINKS } from '../data/nidhasConfig';
+import { SOCIAL_LINKS, SocialLink } from '../data/nidhasConfig';
+
+function SocialIcon({ platform }: { platform: SocialLink['platform'] }) {
+  if (platform === 'Instagram') {
+    return <Instagram size={15} aria-hidden="true" className="text-[#7A5F21]" />;
+  }
+  if (platform === 'LinkedIn') {
+    return <Linkedin size={15} aria-hidden="true" className="text-[#7A5F21]" />;
+  }
+  return <ExternalLink size={14} aria-hidden="true" className="text-[#7A5F21]" />;
+}
 
 export const Footer: React.FC = () => {
   return (
@@ -55,8 +72,8 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Service Area & Conditional Social Links */}
-          <div className="space-y-4 md:col-span-3">
+          {/* Service Area & Social Links */}
+          <div className="space-y-5 md:col-span-3">
             <div>
               <p className="eyebrow">SERVICE AREA</p>
               <p className="mt-2.5 inline-flex items-center gap-2 text-[0.96rem] font-medium text-[#1F1D1A]">
@@ -67,18 +84,20 @@ export const Footer: React.FC = () => {
 
             {SOCIAL_LINKS.length > 0 && (
               <div>
-                <p className="eyebrow">SOCIAL</p>
-                <ul className="mt-2.5 flex flex-wrap gap-3">
+                <p className="eyebrow">FOLLOW</p>
+                <ul className="mt-2.5 flex flex-col gap-2">
                   {SOCIAL_LINKS.map((link) => (
                     <li key={link.platform}>
                       <a
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[36px] items-center gap-1 border-b border-[#B59449]/60 text-[0.86rem] font-medium text-[#5B1533] transition-opacity hover:opacity-75"
+                        className="inline-flex min-h-[36px] items-center gap-2 text-[0.92rem] font-medium text-[#5B1533] transition-colors hover:text-[#430E25]"
                       >
-                        <span>{link.platform}</span>
-                        <ExternalLink size={12} aria-hidden="true" />
+                        <SocialIcon platform={link.platform} />
+                        <span className="border-b border-[#B59449]/60">
+                          {link.handle ?? link.platform}
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -88,6 +107,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Future custom domain copyright line */}
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[0.72rem] font-medium tracking-[0.18em] text-[#4A443E] uppercase sm:flex-row">
           <p>
             {BRAND.name} <span className="mx-1.5 text-[#B59449]">|</span> Your

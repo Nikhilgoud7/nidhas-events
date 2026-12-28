@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
+import { Camera } from 'lucide-react';
 import {
   BRAND,
   CASE_STUDIES,
   EVENT_CATEGORIES,
   EventCategory,
 } from '../data/nidhasContent';
+import { NidhasEmblem } from './NidhasEmblem';
 import { TiltCard } from './TiltCard';
 
 export const EventsGallery: React.FC = () => {
@@ -41,12 +43,11 @@ export const EventsGallery: React.FC = () => {
               Our Experience
             </h2>
             <p className="mt-4 text-[1.02rem] leading-[1.7] text-[#4A443E]">
-              A selection of events supported by the NIDHAS team across
-              government, corporate, hospitality, and entertainment formats.
+              Outcome-focused deployments delivered across government,
+              corporate, hospitality, and entertainment formats in Hyderabad.
             </p>
           </div>
 
-          {/* Filter Pills */}
           <div
             role="group"
             aria-label="Filter past events by type"
@@ -73,23 +74,23 @@ export const EventsGallery: React.FC = () => {
           </div>
         </div>
 
-        {/* Result count for screen readers & clarity */}
         <p
           aria-live="polite"
           className="mt-6 text-[0.78rem] font-medium tracking-[0.16em] text-[#665E55] uppercase"
         >
-          Showing {filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'}
+          Showing {filteredEvents.length}{' '}
+          {filteredEvents.length === 1 ? 'case study' : 'case studies'}
           {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
         </p>
 
-        {/* Case Study Cards */}
+        {/* Case Study Cards with Consistent 16:9 Media Containers */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {filteredEvents.map((event) => {
             const isFeatured = Boolean(event.featured);
             return (
               <TiltCard
                 key={event.id}
-                maxTilt={2.8}
+                maxTilt={2.6}
                 glareColor={
                   isFeatured
                     ? 'rgba(232, 215, 173, 0.14)'
@@ -102,55 +103,102 @@ export const EventsGallery: React.FC = () => {
                 }`}
               >
                 <article className="flex h-full flex-col">
-                  {/* Optional Real Event Photo (renders ONLY when imageSrc is supplied) */}
-                  {event.imageSrc && (
-                    <div className="aspect-[16/9] w-full overflow-hidden border-b border-[#B59449]/25 bg-[#EFE9DA]">
+                  {/* 16:9 Media Slot: Real photo when supplied, architectural editorial plate otherwise */}
+                  <div
+                    className={`relative aspect-[16/9] w-full overflow-hidden border-b ${
+                      isFeatured
+                        ? 'border-[#B59449]/35 bg-[#430E25]'
+                        : 'border-[#B59449]/25 bg-[#EFE9DA]'
+                    }`}
+                  >
+                    {event.imageSrc ? (
                       <img
                         src={event.imageSrc}
-                        alt={event.imageAlt ?? `${event.title} supported by NIDHAS Events`}
+                        alt={
+                          event.imageAlt ??
+                          `${event.title} supported by NIDHAS Events`
+                        }
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                       />
-                    </div>
-                  )}
-
-                  <div className="flex flex-1 flex-col p-6 sm:p-8">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <p
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                        {/* Subtle background architectural rings */}
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute h-[180px] w-[180px] rounded-full border ${
+                            isFeatured
+                              ? 'border-[#B59449]/18'
+                              : 'border-[#B59449]/25'
+                          }`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute h-[240px] w-[240px] rounded-full border border-dashed ${
+                            isFeatured
+                              ? 'border-[#B59449]/14'
+                              : 'border-[#B59449]/20'
+                          }`}
+                        />
+                        <NidhasEmblem
+                          size={58}
+                          decorative
                           className={
-                            isFeatured ? 'eyebrow-light' : 'eyebrow'
+                            isFeatured ? 'relative opacity-85' : 'relative opacity-90'
                           }
-                        >
-                          {event.eyebrow}
-                        </p>
-                        <h3
-                          className={`font-display mt-2 text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.18] font-bold ${
-                            isFeatured ? 'text-white' : 'text-[#5B1533]'
+                        />
+                        <p
+                          className={`font-display relative mt-3 text-[1.15rem] font-semibold tracking-[0.04em] ${
+                            isFeatured ? 'text-[#F7F5EF]' : 'text-[#5B1533]'
                           }`}
                         >
                           {event.title}
-                        </h3>
+                        </p>
                         <p
-                          className={`mt-1 text-[0.72rem] font-semibold tracking-[0.18em] uppercase ${
-                            isFeatured ? 'text-[#E8D7AD]' : 'text-[#7A5F21]'
+                          className={`relative mt-1 inline-flex items-center gap-1.5 text-[0.65rem] font-semibold tracking-[0.2em] uppercase ${
+                            isFeatured ? 'text-[#E8D7AD]/90' : 'text-[#7A5F21]'
                           }`}
                         >
-                          {event.locationOrTag}
+                          <Camera size={11} aria-hidden="true" />
+                          <span>On-site media slot · {event.category}</span>
                         </p>
                       </div>
-                      <span
-                        className={`font-display shrink-0 text-[1.2rem] font-bold tabular-nums ${
-                          isFeatured ? 'text-[#E8D7AD]/80' : 'text-[#B59449]'
+                    )}
+                    {/* Corner case number badge */}
+                    <span
+                      className={`font-display absolute top-3 right-3 rounded-sm px-2.5 py-1 text-[0.78rem] font-bold tabular-nums ${
+                        isFeatured
+                          ? 'bg-[#5B1533]/85 text-[#E8D7AD] ring-1 ring-[#B59449]/40'
+                          : 'bg-[#FCFBF7]/90 text-[#7A5F21] ring-1 ring-[#B59449]/35'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {event.number}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <div>
+                      <p className={isFeatured ? 'eyebrow-light' : 'eyebrow'}>
+                        {event.eyebrow}
+                      </p>
+                      <h3
+                        className={`font-display mt-2 text-[clamp(1.45rem,2.4vw,1.9rem)] leading-[1.18] font-bold ${
+                          isFeatured ? 'text-white' : 'text-[#5B1533]'
                         }`}
-                        aria-hidden="true"
                       >
-                        {event.number}
-                      </span>
+                        {event.title}
+                      </h3>
+                      <p
+                        className={`mt-1 text-[0.72rem] font-semibold tracking-[0.18em] uppercase ${
+                          isFeatured ? 'text-[#E8D7AD]' : 'text-[#7A5F21]'
+                        }`}
+                      >
+                        {event.locationOrTag}
+                      </p>
                     </div>
 
-                    {/* Short Case Study Breakdown */}
                     <dl
                       className={`mt-6 space-y-3 border-t pt-5 text-[0.93rem] leading-relaxed ${
                         isFeatured
@@ -184,7 +232,7 @@ export const EventsGallery: React.FC = () => {
                             isFeatured ? 'text-[#E8D7AD]' : 'text-[#7A5F21]'
                           }`}
                         >
-                          Result
+                          Outcome
                         </dt>
                         <dd className="mt-0.5">{event.result}</dd>
                       </div>
@@ -196,12 +244,8 @@ export const EventsGallery: React.FC = () => {
           })}
         </div>
 
-        <p className="font-editorial mt-10 text-center text-[1.35rem] font-medium text-[#7A5F21] italic">
-          ...and many more events.
-        </p>
-
-        {/* Banner Quote from PDF p.4 */}
-        <div className="reveal-block mt-12 rounded-sm border-b-[3.5px] border-b-[#B59449] bg-[#5B1533] px-6 py-10 text-center shadow-[0_18px_36px_-22px_rgba(91,21,51,0.72)] sm:py-12">
+        {/* Authoritative Brand Statement Banner */}
+        <div className="reveal-block mt-14 rounded-sm border-b-[3.5px] border-b-[#B59449] bg-[#5B1533] px-6 py-10 text-center shadow-[0_18px_36px_-22px_rgba(91,21,51,0.72)] sm:py-12">
           <p className="font-editorial text-[clamp(1.65rem,3.4vw,2.35rem)] leading-[1.2] font-medium text-white italic">
             {BRAND.bannerQuote}
           </p>

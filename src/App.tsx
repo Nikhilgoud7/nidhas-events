@@ -5,7 +5,9 @@ import { useGSAP } from '@gsap/react';
 import { SmoothScroll } from './components/SmoothScroll';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { EventStrip } from './components/EventStrip';
 import { ProofStrip } from './components/ProofStrip';
+import { AboutLeadership } from './components/AboutLeadership';
 import { AboutServices } from './components/AboutServices';
 import { EventsGallery } from './components/EventsGallery';
 import { PlanOfAction } from './components/PlanOfAction';
@@ -85,26 +87,30 @@ export function App() {
       <main id="main-content">
         {/* 1. Hero */}
         <HeroSection />
-        {/* 2. Proof Strip (hidden until real verified stats are supplied) */}
+        {/* 1b. Compact Client / Event Wordmark Strip */}
+        <EventStrip />
+        {/* 2. Numeric Proof Strip (hidden until real verified counts are supplied) */}
         <ProofStrip />
+        {/* 2b. Short About Us / On-Ground Leadership block */}
+        <AboutLeadership />
         {/* 3. Services as cards (what's included & who it's for) */}
         <AboutServices />
-        {/* 4. Filterable past events gallery & short case studies */}
+        {/* 4. Filterable past events gallery & outcome-focused case studies */}
         <EventsGallery />
         {/* 5. How it works: Enquire, Plan, Staff, Execute */}
         <PlanOfAction />
-        {/* 6. Client logos & testimonials (hidden until real assets/reviews are supplied) */}
+        {/* 6. Approved Client Logos & Organizer Testimonials (hidden until real quotes are supplied) */}
         <SocialProof />
         {/* 7. FAQ: pricing basis, notice period, areas served */}
         <FaqSection />
-        {/* 8. Enquiry form */}
+        {/* 8. Enquiry form with live WhatsApp Message Preview */}
         <BriefComposer />
       </main>
 
       {/* 9. Footer */}
       <Footer />
 
-      {/* Mobile sticky Call & WhatsApp actions */}
+      {/* Subtle mobile sticky bottom bar: Get a Quote + WhatsApp */}
       <MobileStickyBar />
     </div>
   );

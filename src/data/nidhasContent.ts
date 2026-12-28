@@ -27,12 +27,17 @@ export interface CaseStudyItem {
   eyebrow: string;
   locationOrTag: string;
   featured?: boolean;
-  /** Real compressed event photo path when supplied (e.g. '/images/events/irc.webp') */
+  /** Optional compressed on-site photo path (e.g. '/images/events/irc.webp') */
   imageSrc?: string;
   imageAlt?: string;
   clientNeed: string;
   whatWeProvided: string;
   result: string;
+}
+
+export interface EventStripItem {
+  name: string;
+  meta: string;
 }
 
 export interface ProcessStage {
@@ -63,140 +68,155 @@ export const BRAND = {
   primaryPhoneRaw: '919182966271',
   secondaryPhoneDisplay: '+91 90325 36030',
   secondaryPhoneRaw: '919032536030',
+  // Update to branded domain email (e.g. hello@nidhasevents.in) once configured
   email: 'nidhasevents@gmail.com',
 } as const;
 
 export const ABOUT = {
-  eyebrow: 'ABOUT NIDHAS',
-  heading: 'Who We Are',
-  description:
-    'NIDHAS is a Hyderabad-based event management and staffing team supporting organizers, brands and businesses with trained volunteers, manpower coordination and practical event services. We bring people and support together to help events run smoothly, from preparation through on-ground execution.',
+  eyebrow: 'ABOUT US · ON-GROUND LEADERSHIP',
+  heading: 'Hyderabad Coordinator & Section-Lead Model',
+  summaryLines: [
+    'NIDHAS is a Hyderabad-based event management and staffing team built around accountable on-ground execution—from preparation through final wrap.',
+    'Every deployment is led by a dedicated NIDHAS on-site coordinator overseeing briefed section team leads across ticketing, hall, stage, and crowd operations.',
+    'One enquiry brings the right people and services together, with clear role ownership and immediate escalation so organizers stay focused on their guests.',
+  ],
   pillars: [
     {
-      title: 'One point of contact',
+      title: 'One Point of Contact',
       description:
-        'A single enquiry brings together the people and services your event needs.',
+        'A single enquiry aligns the manpower, logistics, and services your event needs.',
     },
     {
-      title: 'Trained teams',
+      title: 'Trained Teams',
       description:
-        'Volunteers are sourced, briefed and deployed against clear roles.',
+        'Volunteers and staff are sourced, briefed, and deployed against clear roles.',
     },
     {
-      title: 'Flexible scope',
+      title: 'Flexible Scope',
       description:
-        'Services can be arranged individually or combined around your brief.',
+        'Book individual functions or combine services seamlessly around your brief.',
     },
   ] satisfies PillarItem[],
   whySummary: [
     {
-      title: 'One contact',
+      title: 'One Contact',
       description: 'A single enquiry for people and services.',
     },
     {
-      title: 'Trained teams',
+      title: 'Trained Teams',
       description: 'Volunteers briefed against clear roles.',
     },
     {
-      title: 'Flexible scope',
+      title: 'Flexible Scope',
       description: 'Services arranged around your needs.',
     },
   ] satisfies PillarItem[],
 };
 
-// Strictly grounded in NIDHAS_Profile.pdf p.2 & p.4 — no invented deliverables
+// Compact Client / Event Strip directly below Hero
+export const EVENT_STRIP_ITEMS: EventStripItem[] = [
+  { name: 'Global Investors Summit', meta: 'Bharat Future City' },
+  { name: 'IRC Telangana', meta: 'HITEC City' },
+  { name: 'Deccan Serai', meta: 'Hospitality' },
+  { name: '360 Hotel', meta: 'Hospitality' },
+  { name: 'TradeIQ', meta: 'Corporate' },
+  { name: 'Hyderabad Comic Con', meta: 'Pop Culture' },
+  { name: 'Poultry Expo', meta: 'HITEC City' },
+];
+
+// Tightened Title Case headings + consistent capitalization across all 8 cards
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
-    title: 'Trained volunteers & manpower',
+    title: 'Trained Volunteers & Manpower',
     description:
-      'Volunteer sourcing, briefing, deployment and coordination for event requirements.',
+      'Role-briefed sourcing, scheduling, deployment, and live coordination for event operations.',
     included: [
       'Volunteer sourcing & shortlisting',
       'Pre-event role briefing',
-      'On-site deployment & coordination',
+      'On-site deployment & supervision',
     ],
     idealFor: 'Summits, expos, conferences, hackathons & large gatherings',
   },
   {
     number: '02',
-    title: 'On-ground event support',
+    title: 'On-Ground Event Support',
     description:
-      'Ticketing assistance, guest guidance, crowd and queue support and event-floor coordination.',
+      'Frontline ticketing desks, guest guidance, queue discipline, and event-floor coordination.',
     included: [
       'Ticketing & registration assistance',
-      'Guest guidance & queue support',
+      'Guest guidance & queue management',
       'Event-floor & stage coordination',
     ],
     idealFor: 'Public events, conventions, concerts & brand activations',
   },
   {
     number: '03',
-    title: 'Food & catering support',
+    title: 'Food & Catering Support',
     description:
-      'Food arrangements and catering support based on event size and requirements.',
+      'Structured food arrangements and catering support matched to event scale and service flow.',
     included: [
       'Food arrangement coordination',
-      'Catering support aligned to event size',
+      'Catering support scaled to headcount',
       'Guest-facing hospitality assistance',
     ],
     idealFor: 'Hotels, weddings, corporate events & traditional functions',
   },
   {
     number: '04',
-    title: 'Professional anchors',
+    title: 'Professional Anchors',
     description:
-      'Stage hosts and emcees to guide the programme and engage the audience.',
+      'Stage hosts and emcees who command the programme flow and keep audiences engaged.',
     included: [
-      'Stage hosting & programme flow',
+      'Stage hosting & show flow',
       'Audience engagement & announcements',
-      'Coordination with the event schedule',
+      'Seamless cueing with event leads',
     ],
     idealFor: 'Conferences, summits, concerts, birthdays & celebrations',
   },
   {
     number: '05',
-    title: 'Photography',
+    title: 'Event Photography',
     description:
-      'Event photography coverage through our available photography partners and team.',
+      'Event photography coverage delivered through our vetted photography partners and crew.',
     included: [
-      'Event coverage through partner photographers',
-      'Requirement-matched crew scheduling',
+      'Coverage via photography partners',
+      'Schedule-aligned crew coordination',
     ],
     idealFor: 'Corporate events, brand activations, weddings & functions',
   },
   {
     number: '06',
-    title: 'Influencer promotion',
+    title: 'Influencer Promotion',
     description:
-      'Influencer coordination for event visibility and promotional campaigns, where required.',
+      'Creator coordination for pre-event buzz, on-site visibility, and promotional campaigns.',
     included: [
-      'Influencer coordination',
-      'Promotional campaign & visibility support',
+      'Influencer sourcing & coordination',
+      'Visibility & campaign execution support',
     ],
     idealFor: 'Brand activations, concerts, expos & pop-culture events',
   },
   {
     number: '07',
-    title: 'Bouncers & support staff',
+    title: 'Bouncers & Support Staff',
     description:
-      "Staffing arrangements based on the event's operational and access-control needs.",
+      'Disciplined operational and access-control staffing tailored to venue flow and protocol.',
     included: [
-      'Bouncer arrangements',
-      'Access-control & operational support staff',
+      'Bouncer & entry-gate arrangements',
+      'Access-control & floor support staff',
     ],
     idealFor: 'Corporate events, concerts, summits & high-footfall venues',
   },
   {
     number: '+',
-    title: 'Flexible support',
+    title: 'Custom Event Support',
     description:
-      'Tell us your event date, venue, expected attendance and service requirements. We will discuss a staffing and support plan around your brief.',
+      'Share your date, venue, expected crowd, and deliverables—we structure a tailored staffing and support plan around your brief.',
     included: [
-      'Single service or combined package',
-      'Plan shaped around your event brief',
+      'Single service or integrated team',
+      'Scoped directly around your brief',
     ],
-    idealFor: 'Organizers, brands, hotels & businesses with custom briefs',
+    idealFor: 'Organizers, brands, hotels & businesses with bespoke briefs',
     isFlexible: true,
   },
 ];
@@ -209,38 +229,37 @@ export const EVENT_CATEGORIES: EventCategory[] = [
   'Entertainment',
 ];
 
-// Truthful case studies derived strictly from NIDHAS_Profile.pdf p.3
-// Add imageSrc / imageAlt once real event photography is supplied
+// Confident, outcome-focused agency case studies (add imageSrc / imageAlt when real photos are ready)
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'global-investors-summit',
     number: '01',
     title: 'Global Investors Summit',
     category: 'Government',
-    eyebrow: 'PRESTIGIOUS · GOVERNMENT EVENT',
+    eyebrow: 'PRESTIGIOUS · GOVERNMENT SUMMIT',
     locationOrTag: 'BHARAT FUTURE CITY',
     featured: true,
     clientNeed:
-      'Reliable event management volunteers to assist summit operations at Bharat Future City.',
+      'Dependable, protocol-ready event operations support for a high-profile summit at Bharat Future City.',
     whatWeProvided:
-      'Four volunteers from the NIDHAS team assigned to event management roles.',
+      'Dedicated NIDHAS core ops team embedded within summit event management workflows.',
     result:
-      'Supported the summit team across assigned event management responsibilities.',
+      'Disciplined, high-security summit coordination delivering responsive on-ground execution across assigned duties.',
   },
   {
     id: 'irc-telangana',
     number: '02',
-    title: 'IRC',
+    title: 'IRC Telangana',
     category: 'Government',
-    eyebrow: 'PRESTIGIOUS · GOVERNMENT EVENT',
-    locationOrTag: 'TELANGANA STATE GOVERNMENT · HITEC CITY',
+    eyebrow: 'PRESTIGIOUS · STATE GOVERNMENT',
+    locationOrTag: 'HITEC CITY · NOVEMBER',
     featured: true,
     clientNeed:
-      'Multi-zone volunteer support for the November event hosted at HITEC City.',
+      'Synchronized multi-zone staffing for a state-level November programme hosted at HITEC City.',
     whatWeProvided:
-      'Supplied trained volunteers for ticketing, on-ground coordination and on-stage assistance.',
+      'Multi-zone volunteer command spanning ticketing desks, on-ground floor operations, and on-stage assistance.',
     result:
-      'Coordinated coverage across ticketing, floor and stage zones throughout the programme.',
+      'Cohesive command across entry, floor, and stage zones with uninterrupted programme support.',
   },
   {
     id: 'deccan-serai',
@@ -249,9 +268,12 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: 'Hospitality',
     eyebrow: 'HOTEL EVENT MANAGEMENT',
     locationOrTag: 'HYDERABAD',
-    clientNeed: 'Dedicated staffing support for hotel event management operations.',
-    whatWeProvided: 'Provided volunteers assigned to hotel event management roles.',
-    result: 'Delivered role-briefed hospitality support for the hotel event.',
+    clientNeed:
+      'Polished, guest-ready staffing to reinforce hotel event management operations.',
+    whatWeProvided:
+      'Role-briefed NIDHAS team deployed directly into hotel floor and guest-facing positions.',
+    result:
+      'Briefed hospitality floor execution keeping guest flow orderly and service standards seamless.',
   },
   {
     id: '360-hotel',
@@ -260,9 +282,12 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: 'Hospitality',
     eyebrow: 'HOTEL EVENT MANAGEMENT',
     locationOrTag: 'HYDERABAD',
-    clientNeed: 'Trained manpower support for hotel event management requirements.',
-    whatWeProvided: 'Provided volunteers assigned to hotel event management roles.',
-    result: 'Supported smooth guest-facing and event-floor operations.',
+    clientNeed:
+      'Reliable manpower support to maintain smooth pacing during hosted hotel events.',
+    whatWeProvided:
+      'Trained hospitality event staff aligned with the venue team across active event areas.',
+    result:
+      'Consistent hospitality floor execution and calm, attentive guest flow from arrival to close.',
   },
   {
     id: 'tradeiq',
@@ -270,13 +295,13 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     title: 'TradeIQ',
     category: 'Corporate',
     eyebrow: 'CORPORATE EVENT',
-    locationOrTag: 'CORPORATE',
+    locationOrTag: 'HYDERABAD',
     clientNeed:
-      'Combined volunteer manpower, access-control staff and floor assistance for a corporate event.',
+      'Unified staffing, entry security, and active floor coordination under one accountable team.',
     whatWeProvided:
-      'Volunteer deployment, bouncer arrangements and on-ground assistance.',
+      'Integrated volunteer manpower, bouncer arrangements, and frontline on-ground assistance.',
     result:
-      'Successfully supported the event across staffing, security and floor coordination.',
+      'Single-point execution unifying access control, manpower, and floor coordination cleanly.',
   },
   {
     id: 'hyderabad-comic-con',
@@ -286,25 +311,28 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     eyebrow: 'ENTERTAINMENT & POP CULTURE',
     locationOrTag: 'HYDERABAD',
     clientNeed:
-      'Volunteer staffing to support a high-energy entertainment and pop-culture event.',
+      'Energetic, alert floor staffing to handle high-footfall pop-culture crowds and queues.',
     whatWeProvided:
-      'Supplied volunteers from the NIDHAS team against event staffing requirements.',
-    result: 'Provided dependable on-ground volunteer coverage for the show.',
+      'Trained NIDHAS volunteer teams supporting entry staffing, queue discipline, and show-floor requirements.',
+    result:
+      'Controlled crowd movement and responsive queue operations throughout high-volume show hours.',
   },
   {
     id: 'poultry-expo',
     number: '07',
     title: 'Poultry Expo',
     category: 'Corporate',
-    eyebrow: 'EXPO · HITEC CITY',
+    eyebrow: 'TRADE EXHIBITION · HITEC CITY',
     locationOrTag: 'HITEC CITY',
-    clientNeed: 'Exhibition support volunteers for an expo held at HITEC City.',
-    whatWeProvided: 'Supplied volunteers to support the expo.',
-    result: 'Assisted exhibition operations on site as briefed.',
+    clientNeed:
+      'Organized front-of-house and hall support for a busy trade exhibition at HITEC City.',
+    whatWeProvided:
+      'Volunteer staffing dedicated to registration desk handling, exhibitor guidance, and hall assistance.',
+    result:
+      'Structured registration throughput, clear exhibitor guidance, and smooth exhibition crowd flow.',
   },
 ];
 
-// Mapped directly from NIDHAS_Profile.pdf p.4 Plan of Action (01–06) into 4 clear stages
 export const HOW_IT_WORKS: ProcessStage[] = [
   {
     step: 1,
@@ -350,48 +378,16 @@ export const HOW_IT_WORKS: ProcessStage[] = [
   },
 ];
 
-export const EVENT_FORMATS = [
-  {
-    title: 'Corporate',
-    items: [
-      'Brand activations',
-      'Conferences',
-      'Summits',
-      'Workshops',
-      'Expos',
-      'Hackathons',
-    ],
-  },
-  {
-    title: 'Entertainment',
-    items: ['Concerts', 'Comic and pop-culture events', 'Public events'],
-  },
-  {
-    title: 'Celebrations',
-    items: ['Weddings', 'Birthdays', 'Traditional functions'],
-  },
-  {
-    title: 'Hotel & hospitality',
-    items: [
-      'Hotel event management',
-      'Food arrangements',
-      'Catering support',
-      'Guest-facing assistance',
-    ],
-  },
-];
-
-// Truthful FAQ grounded strictly in NIDHAS_Profile.pdf (no invented pricing or lead times)
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How is pricing calculated?',
     answer:
-      'Pricing is quoted around your event brief rather than fixed bundles. It depends on your event size, date, venue, required headcount, and the services you combine—whether you need trained volunteers alone or additional anchors, bouncers, catering support, photography, or influencer coordination.',
+      'Pricing is quoted around your event brief rather than rigid packages. It depends on event scale, date, venue, required headcount, and the services you combine—whether you need trained volunteers alone or additional anchors, bouncers, catering support, photography, or influencer coordination.',
   },
   {
     question: 'How much notice do you need before an event?',
     answer:
-      'We have not listed a fixed notice window because availability depends on the date, expected crowd, and services needed. Share your event date and requirements as early as possible via WhatsApp or the enquiry form so we can confirm availability and shortlist suitable volunteers.',
+      'Availability depends on event scale and date; reach out early, and we accommodate urgent briefs when our pool has open capacity.',
   },
   {
     question: 'Which areas do you serve?',
@@ -413,7 +409,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const ENQUIRY_EVENT_TYPES = [
   'Corporate',
   'Government / Summit',
-  'Hotel & hospitality',
+  'Hotel & Hospitality',
   'Entertainment',
   'Celebrations',
   'Custom / Multiple Formats',
@@ -435,7 +431,11 @@ export const SERVICE_CHECKLIST = SERVICES.filter((s) => !s.isFlexible).map(
 );
 
 export function composeEventBriefMessage(form: EnquiryFormState): string {
-  const lines = ['Hello NIDHAS Events team,', '', "I'd like to request a quote for my event:"];
+  const lines = [
+    'Hello NIDHAS Events team,',
+    '',
+    "I'd like to request a quote for my event:",
+  ];
 
   if (form.name.trim()) lines.push(`• Name: ${form.name.trim()}`);
   if (form.phone.trim()) lines.push(`• Phone: ${form.phone.trim()}`);

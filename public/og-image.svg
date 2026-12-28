@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#F7F5EF" />
+  <!-- Hairline gold architectural frame matching PDF -->
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#C5A760" stroke-width="1.5" />
+  <rect x="38" y="38" width="1124" height="554" fill="none" stroke="#C5A760" stroke-width="0.6" stroke-opacity="0.45" />
+
+  <!-- Subtle radial warm glow -->
+  <defs>
+    <radialGradient id="warmGlow" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#EFE9DA" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#F7F5EF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#warmGlow)" />
+
+  <!-- Gold Lotus Emblem centered -->
+  <g transform="translate(480, 68)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="120" cy="120" r="106" stroke="#B59449" stroke-width="5.2" />
+    <circle cx="120" cy="120" r="92" stroke="#B59449" stroke-width="2.5" stroke-dasharray="1.2 9.2" />
+    <circle cx="120" cy="41.5" r="5" fill="#B59449" />
+    <path d="M 120 140 C 86 142 54 128 38 102 C 68 96 98 112 120 140 Z" fill="#B59449" fill-opacity="0.18" stroke="#B59449" stroke-width="3.6" />
+    <path d="M 120 140 C 154 142 186 128 202 102 C 172 96 142 112 120 140 Z" fill="#B59449" fill-opacity="0.18" stroke="#B59449" stroke-width="3.6" />
+    <path d="M 120 140 C 90 124 72 100 66 72 C 92 78 112 104 120 140 Z" fill="#B59449" fill-opacity="0.22" stroke="#B59449" stroke-width="3.6" />
+    <path d="M 120 140 C 150 124 168 100 174 72 C 148 78 128 104 120 140 Z" fill="#B59449" fill-opacity="0.22" stroke="#B59449" stroke-width="3.6" />
+    <path d="M 120 140 C 98 112 98 82 120 53 C 142 82 142 112 120 140 Z" fill="#B59449" fill-opacity="0.26" stroke="#B59449" stroke-width="3.6" />
+    <path d="M 68 160 Q 120 178 172 160" stroke="#B59449" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="600" y="388" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="86" font-weight="700" letter-spacing="18" fill="#5B1533">NIDHAS</text>
+
+  <!-- Sub-label -->
+  <text x="536" y="434" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" fill="#9A7830">Events</text>
+  <line x1="556" y1="414" x2="556" y2="438" stroke="#B59449" stroke-width="1.5" />
+  <text x="576" y="432" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" letter-spacing="7" fill="#1F1D1A">HYDERABAD</text>
+
+  <!-- Rule divider with gold diamond -->
+  <line x1="360" y1="478" x2="584" y2="478" stroke="#C5A760" stroke-width="1" />
+  <rect x="595" y="473" width="10" height="10" transform="rotate(45 600 478)" fill="#B59449" />
+  <line x1="616" y1="478" x2="840" y2="478" stroke="#C5A760" stroke-width="1" />
+
+  <!-- Tagline -->
+  <text x="600" y="528" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-style="italic" fill="#1F1D1A">Your Moments, Our Magic.</text>
+  <text x="600" y="564" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="4" fill="#5B1533">ONE ENQUIRY. ONE TEAM. ZERO STRESS.</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="NIDHAS Events gold lotus emblem">
+  <title>NIDHAS Events Emblem</title>
+  <!-- Recreated geometric emblem faithfully matching NIDHAS_Profile.pdf p.1 & p.5 -->
+  <!-- Swap this file with the exported vector asset from the original design file when available -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer solid burnished gold ring -->
+    <circle cx="120" cy="120" r="106" stroke="#B59449" stroke-width="5.5" />
+    <!-- Inner concentric dotted gold ring -->
+    <circle
+      cx="120"
+      cy="120"
+      r="92"
+      stroke="#B59449"
+      stroke-width="2.6"
+      stroke-dasharray="1.2 9.2"
+    />
+    <!-- Top centered gold dot -->
+    <circle cx="120" cy="41.5" r="5" fill="#B59449" />
+
+    <!-- Five-petal symmetrical lotus radiating from base (120, 140) -->
+    <!-- Outer left petal -->
+    <path
+      d="M 120 140 C 86 142 54 128 38 102 C 68 96 98 112 120 140 Z"
+      fill="#B59449"
+      fill-opacity="0.18"
+      stroke="#B59449"
+      stroke-width="3.6"
+    />
+    <!-- Outer right petal -->
+    <path
+      d="M 120 140 C 154 142 186 128 202 102 C 172 96 142 112 120 140 Z"
+      fill="#B59449"
+      fill-opacity="0.18"
+      stroke="#B59449"
+      stroke-width="3.6"
+    />
+    <!-- Inner left petal -->
+    <path
+      d="M 120 140 C 90 124 72 100 66 72 C 92 78 112 104 120 140 Z"
+      fill="#B59449"
+      fill-opacity="0.22"
+      stroke="#B59449"
+      stroke-width="3.6"
+    />
+    <!-- Inner right petal -->
+    <path
+      d="M 120 140 C 150 124 168 100 174 72 C 148 78 128 104 120 140 Z"
+      fill="#B59449"
+      fill-opacity="0.22"
+      stroke="#B59449"
+      stroke-width="3.6"
+    />
+    <!-- Center upright petal -->
+    <path
+      d="M 120 140 C 98 112 98 82 120 53 C 142 82 142 112 120 140 Z"
+      fill="#B59449"
+      fill-opacity="0.26"
+      stroke="#B59449"
+      stroke-width="3.6"
+    />
+
+    <!-- Gentle curved cradle arc beneath lotus -->
+    <path
+      d="M 68 160 Q 120 178 172 160"
+      stroke="#B59449"
+      stroke-width="4"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

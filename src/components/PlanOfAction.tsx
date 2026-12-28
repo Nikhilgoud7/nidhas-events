@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { PLAN_OF_ACTION } from '../data/nidhasContent';
+import { HOW_IT_WORKS } from '../data/nidhasContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,7 +21,6 @@ export const PlanOfAction: React.FC = () => {
           const steps = gsap.utils.toArray<HTMLElement>('.poa-step-card');
           if (!steps.length) return;
 
-          // Update progress fill rail & active step indicator as user scrolls past the pinned left rail
           ScrollTrigger.create({
             trigger: '.poa-steps-list',
             start: 'top 52%',
@@ -32,27 +31,26 @@ export const PlanOfAction: React.FC = () => {
                 railFillRef.current.style.transform = `scaleY(${self.progress.toFixed(3)})`;
               }
               const idx = Math.min(
-                PLAN_OF_ACTION.length - 1,
-                Math.floor(self.progress * PLAN_OF_ACTION.length),
+                HOW_IT_WORKS.length - 1,
+                Math.floor(self.progress * HOW_IT_WORKS.length),
               );
               setActiveStep(idx);
             },
           });
 
-          // Tactile entrance per step card
           steps.forEach((step) => {
             gsap.fromTo(
               step,
-              { opacity: 0.55, y: 20 },
+              { opacity: 0.6, y: 18 },
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.55,
+                duration: 0.5,
                 ease: 'power2.out',
                 scrollTrigger: {
                   trigger: step,
-                  start: 'top 80%',
-                  end: 'top 50%',
+                  start: 'top 82%',
+                  end: 'top 52%',
                   scrub: 0.3,
                 },
               },
@@ -61,20 +59,22 @@ export const PlanOfAction: React.FC = () => {
         },
       );
 
-      // Mobile / reduced motion: clean instant or gentle reveal
-      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
-        ScrollTrigger.create({
-          trigger: '.poa-steps-list',
-          start: 'top 72%',
-          end: 'bottom 55%',
-          scrub: 0.3,
-          onUpdate: (self) => {
-            if (railFillRef.current) {
-              railFillRef.current.style.transform = `scaleY(${self.progress.toFixed(3)})`;
-            }
-          },
-        });
-      });
+      mm.add(
+        '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          ScrollTrigger.create({
+            trigger: '.poa-steps-list',
+            start: 'top 72%',
+            end: 'bottom 55%',
+            scrub: 0.3,
+            onUpdate: (self) => {
+              if (railFillRef.current) {
+                railFillRef.current.style.transform = `scaleY(${self.progress.toFixed(3)})`;
+              }
+            },
+          });
+        },
+      );
 
       return () => mm.revert();
     },
@@ -89,28 +89,27 @@ export const PlanOfAction: React.FC = () => {
 
   return (
     <section
-      id="process"
+      id="how-it-works"
       ref={sectionRef}
-      aria-labelledby="process-heading"
+      aria-labelledby="how-it-works-heading"
       className="relative py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-10">
         <div className="poa-layout grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Pinned Left Process Rail (Desktop) */}
-          <div className="poa-pinned-rail lg:sticky lg:top-28 lg:col-span-5">
-            <p className="eyebrow">OUR PROCESS</p>
+          {/* Pinned Left Rail */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <p className="eyebrow">HOW IT WORKS</p>
             <h2
-              id="process-heading"
+              id="how-it-works-heading"
               className="font-display mt-3 text-[clamp(2rem,4vw,3rem)] leading-[1.12] font-bold text-[#5B1533]"
             >
-              NIDHAS Events — Plan of Action
+              Enquire, Plan, Staff, Execute
             </h2>
             <p className="mt-4 max-w-md text-[1.02rem] leading-relaxed text-[#4A443E]">
               We focus on clear requirements, suitable staffing and coordinated
-              on-ground support.
+              on-ground support from first enquiry through final wrap.
             </p>
 
-            {/* Live Process Index Rail */}
             <div className="mt-8 hidden rounded-sm border border-[#B59449]/35 bg-[#EFE9DA]/65 p-6 lg:block">
               <div className="flex items-baseline justify-between border-b border-[#B59449]/30 pb-3">
                 <span className="text-[0.72rem] font-semibold tracking-[0.2em] text-[#7A5F21] uppercase">
@@ -120,25 +119,24 @@ export const PlanOfAction: React.FC = () => {
                   className="font-display tabular-nums text-[1.6rem] font-bold text-[#5B1533]"
                   aria-live="polite"
                 >
-                  {PLAN_OF_ACTION[activeStep].label}
+                  {HOW_IT_WORKS[activeStep].label}
                   <span className="text-[1rem] font-normal text-[#665E55]">
                     {' '}
-                    / 06
+                    / 04
                   </span>
                 </span>
               </div>
 
-              <p className="font-editorial mt-3 text-[1.25rem] font-semibold text-[#1F1D1A]">
-                {PLAN_OF_ACTION[activeStep].title}
+              <p className="font-editorial mt-3 text-[1.35rem] font-semibold text-[#1F1D1A]">
+                {HOW_IT_WORKS[activeStep].title}
               </p>
 
-              {/* Clickable step rail buttons */}
               <div
-                className="mt-5 grid grid-cols-6 gap-2"
+                className="mt-5 grid grid-cols-4 gap-2"
                 role="tablist"
-                aria-label="Jump to plan of action step"
+                aria-label="Jump to stage"
               >
-                {PLAN_OF_ACTION.map((item, idx) => {
+                {HOW_IT_WORKS.map((item, idx) => {
                   const isActive = idx === activeStep;
                   const isCompleted = idx < activeStep;
                   return (
@@ -147,9 +145,8 @@ export const PlanOfAction: React.FC = () => {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      aria-label={`Jump to step ${item.label}: ${item.title}`}
                       onClick={() => handleJumpToStep(idx)}
-                      className={`min-h-[40px] cursor-pointer rounded-sm border text-[0.78rem] font-semibold tabular-nums transition-all duration-200 ${
+                      className={`min-h-[42px] cursor-pointer rounded-sm border px-2 text-[0.74rem] font-semibold tracking-[0.08em] uppercase transition-all duration-200 ${
                         isActive
                           ? 'border-[#5B1533] bg-[#5B1533] text-[#F7F5EF]'
                           : isCompleted
@@ -157,7 +154,7 @@ export const PlanOfAction: React.FC = () => {
                             : 'border-[#B59449]/35 bg-[#FCFBF7] text-[#4A443E] hover:border-[#B59449]'
                       }`}
                     >
-                      {item.label}
+                      {item.title}
                     </button>
                   );
                 })}
@@ -165,23 +162,21 @@ export const PlanOfAction: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Steps 01–06 with Continuous Vertical Gold Rail */}
+          {/* Right 4-Stage Rail */}
           <div className="poa-steps-list relative lg:col-span-7">
-            {/* Base vertical track */}
             <div
               aria-hidden="true"
               className="absolute top-6 bottom-6 left-[27px] w-[2px] bg-[#B59449]/25 sm:left-[29px]"
             />
-            {/* Scrubbed fill gold rail */}
             <div
               ref={railFillRef}
               aria-hidden="true"
               className="absolute top-6 bottom-6 left-[27px] w-[2px] origin-top bg-[#B59449] sm:left-[29px]"
-              style={{ transform: 'scaleY(0.16)' }}
+              style={{ transform: 'scaleY(0.25)' }}
             />
 
             <ol className="relative flex flex-col gap-5 sm:gap-6">
-              {PLAN_OF_ACTION.map((item, idx) => {
+              {HOW_IT_WORKS.map((item, idx) => {
                 const isActive = idx === activeStep;
                 return (
                   <li
@@ -189,7 +184,6 @@ export const PlanOfAction: React.FC = () => {
                     id={`poa-step-${item.step}`}
                     className="poa-step-card relative flex items-start gap-5 sm:gap-6"
                   >
-                    {/* Framed Burgundy Step Circle matching PDF page 4 */}
                     <div
                       className={`relative z-10 flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-sm border bg-[#FCFBF7] p-1.5 transition-all duration-300 sm:h-[60px] sm:w-[60px] ${
                         isActive
@@ -197,18 +191,11 @@ export const PlanOfAction: React.FC = () => {
                           : 'border-[#B59449]/70'
                       }`}
                     >
-                      <span
-                        className={`flex h-full w-full items-center justify-center rounded-full font-display text-[1.1rem] font-bold tabular-nums transition-colors duration-300 ${
-                          isActive
-                            ? 'bg-[#5B1533] text-[#F7F5EF]'
-                            : 'bg-[#5B1533]/92 text-[#F7F5EF]'
-                        }`}
-                      >
+                      <span className="flex h-full w-full items-center justify-center rounded-full bg-[#5B1533] font-display text-[1.1rem] font-bold text-[#F7F5EF] tabular-nums">
                         {item.step}
                       </span>
                     </div>
 
-                    {/* Step Content Card */}
                     <div
                       className={`flex-1 rounded-sm border bg-[#FCFBF7] px-5 py-5 transition-all duration-300 sm:px-7 sm:py-6 ${
                         isActive
@@ -218,16 +205,27 @@ export const PlanOfAction: React.FC = () => {
                     >
                       <div className="flex items-center gap-3">
                         <span className="text-[0.72rem] font-semibold tracking-[0.2em] text-[#7A5F21] uppercase tabular-nums">
-                          Step {item.label}
+                          Stage {item.label}
                         </span>
                         <span className="h-px flex-1 bg-[#B59449]/20" aria-hidden="true" />
                       </div>
-                      <h3 className="font-display mt-2 text-[1.22rem] font-semibold text-[#5B1533]">
+                      <h3 className="font-display mt-2 text-[1.45rem] font-semibold text-[#5B1533]">
                         {item.title}
                       </h3>
                       <p className="mt-1.5 text-[0.98rem] leading-relaxed text-[#1F1D1A]">
-                        {item.description}
+                        {item.summary}
                       </p>
+                      <ul className="mt-3 space-y-1.5 border-t border-[#B59449]/20 pt-3 text-[0.92rem] leading-relaxed text-[#4A443E]">
+                        {item.details.map((detail) => (
+                          <li key={detail} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B59449]"
+                            />
+                            <span>{detail}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </li>
                 );

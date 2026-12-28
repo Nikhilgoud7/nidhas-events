@@ -5,12 +5,15 @@ import { useGSAP } from '@gsap/react';
 import { SmoothScroll } from './components/SmoothScroll';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ProofStrip } from './components/ProofStrip';
 import { AboutServices } from './components/AboutServices';
-import { TrackRecord } from './components/TrackRecord';
+import { EventsGallery } from './components/EventsGallery';
 import { PlanOfAction } from './components/PlanOfAction';
-import { WhereWeFit } from './components/WhereWeFit';
+import { SocialProof } from './components/SocialProof';
+import { FaqSection } from './components/FaqSection';
 import { BriefComposer } from './components/BriefComposer';
 import { Footer } from './components/Footer';
+import { MobileStickyBar } from './components/MobileStickyBar';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,46 +25,43 @@ export function App() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Poised initial hero entrance
         gsap.from('.hero-reveal', {
-          y: 22,
+          y: 20,
           opacity: 0,
-          duration: 0.78,
-          stagger: 0.08,
+          duration: 0.72,
+          stagger: 0.07,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         });
 
-        // Subtle editorial section reveals
         gsap.utils.toArray<HTMLElement>('.reveal-block').forEach((el) => {
           gsap.from(el, {
-            y: 24,
+            y: 22,
             opacity: 0,
-            duration: 0.7,
+            duration: 0.65,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 86%',
+              start: 'top 87%',
               once: true,
             },
           });
         });
 
-        // Staggered architectural card grid reveals
         gsap.utils.toArray<HTMLElement>('.reveal-stagger').forEach((container) => {
           const items = container.querySelectorAll('.reveal-item');
           if (!items.length) return;
           gsap.from(items, {
-            y: 20,
+            y: 18,
             opacity: 0,
-            duration: 0.62,
-            stagger: 0.06,
+            duration: 0.58,
+            stagger: 0.055,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: container,
-              start: 'top 84%',
+              start: 'top 85%',
               once: true,
             },
           });
@@ -83,15 +83,29 @@ export function App() {
       <Navbar />
 
       <main id="main-content">
+        {/* 1. Hero */}
         <HeroSection />
+        {/* 2. Proof Strip (hidden until real verified stats are supplied) */}
+        <ProofStrip />
+        {/* 3. Services as cards (what's included & who it's for) */}
         <AboutServices />
-        <TrackRecord />
+        {/* 4. Filterable past events gallery & short case studies */}
+        <EventsGallery />
+        {/* 5. How it works: Enquire, Plan, Staff, Execute */}
         <PlanOfAction />
-        <WhereWeFit />
+        {/* 6. Client logos & testimonials (hidden until real assets/reviews are supplied) */}
+        <SocialProof />
+        {/* 7. FAQ: pricing basis, notice period, areas served */}
+        <FaqSection />
+        {/* 8. Enquiry form */}
         <BriefComposer />
       </main>
 
+      {/* 9. Footer */}
       <Footer />
+
+      {/* Mobile sticky Call & WhatsApp actions */}
+      <MobileStickyBar />
     </div>
   );
 }

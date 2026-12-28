@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nidhasevents.in/sitemap.xml
+Sitemap: https://nidhas-events.vercel.app/sitemap.xml

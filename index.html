@@ -15,18 +15,19 @@
       content="NIDHAS Events, Hyderabad event management, event staffing Hyderabad, trained volunteers Hyderabad, event coordinators, HITEC City events, corporate event support, bouncers, professional anchors, catering support"
     />
     <meta name="author" content="NIDHAS Events, Hyderabad" />
-    <link rel="canonical" href="https://nidhasevents.in/" />
+    <link rel="canonical" href="https://nidhas-events.vercel.app/" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NIDHAS Events" />
+    <meta property="og:url" content="https://nidhas-events.vercel.app/" />
     <meta property="og:title" content="NIDHAS Events — Your Moments, Our Magic." />
     <meta
       property="og:description"
       content="One enquiry. One team. Zero stress. Hyderabad-based event management, trained volunteers, manpower coordination and on-ground execution."
     />
-    <meta property="og:image" content="/og-image.svg" />
-    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image" content="https://nidhas-events.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="NIDHAS Events gold lotus emblem and wordmark — Hyderabad" />
@@ -39,7 +40,7 @@
       name="twitter:description"
       content="One enquiry. One team. Zero stress. Trained volunteers, manpower coordination and on-ground event support in Hyderabad, Telangana."
     />
-    <meta name="twitter:image" content="/og-image.svg" />
+    <meta name="twitter:image" content="https://nidhas-events.vercel.app/og-image.png" />
 
     <!-- Brand Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -53,17 +54,28 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (LocalBusiness JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "NIDHAS Events",
         "alternateName": "NIDHAS Events — Hyderabad",
+        "url": "https://nidhas-events.vercel.app/",
+        "image": "https://nidhas-events.vercel.app/og-image.png",
+        "logo": "https://nidhas-events.vercel.app/nidhas-emblem.svg",
         "description": "Hyderabad-based event management and staffing team supporting organizers, brands and businesses with trained volunteers, manpower coordination and practical event services.",
         "slogan": "Your Moments, Our Magic. One enquiry. One team. Zero stress.",
         "email": "nidhasevents@gmail.com",
         "telephone": "+91-91829-66271",
+        "areaServed": {
+          "@type": "City",
+          "name": "Hyderabad",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Telangana"
+          }
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Hyderabad",
@@ -88,7 +100,7 @@
     </script>
   </head>
   <body class="bg-[#F7F5EF] text-[#1F1D1A] antialiased selection:bg-[#5B1533] selection:text-[#F7F5EF]">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

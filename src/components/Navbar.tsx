@@ -4,11 +4,10 @@ import { BRAND } from '../data/nidhasContent';
 import { NidhasEmblem } from './NidhasEmblem';
 
 const NAV_LINKS = [
-  { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
-  { href: '#track-record', label: 'Track Record' },
-  { href: '#process', label: 'Plan of Action' },
-  { href: '#formats', label: 'Formats' },
+  { href: '#events', label: 'Past Events' },
+  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -35,11 +34,10 @@ export const Navbar: React.FC = () => {
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'border-b border-[#B59449]/30 bg-[#F7F5EF]/95 shadow-[0_6px_28px_-14px_rgba(31,29,26,0.18)] backdrop-blur-md'
-          : 'border-b border-transparent bg-[#F7F5EF]/75 backdrop-blur-xs'
+          : 'border-b border-transparent bg-[#F7F5EF]/80 backdrop-blur-xs'
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-10">
-        {/* Brand Lockup */}
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <a
           href="#top"
           className="group flex min-h-[44px] items-center gap-3 focus-visible:rounded-sm"
@@ -66,10 +64,9 @@ export const Navbar: React.FC = () => {
           </div>
         </a>
 
-        {/* Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
           {NAV_LINKS.map((item) => (
             <a
@@ -81,14 +78,13 @@ export const Navbar: React.FC = () => {
             </a>
           ))}
           <a
-            href="#contact"
+            href="#enquire"
             className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[#5B1533] px-5 text-[0.78rem] font-semibold tracking-[0.14em] text-[#F7F5EF] uppercase transition-all duration-200 hover:bg-[#430E25] hover:shadow-[0_10px_24px_-12px_rgba(91,21,51,0.7)]"
           >
-            Share Event Brief
+            Get a Quote
           </a>
         </nav>
 
-        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -97,11 +93,14 @@ export const Navbar: React.FC = () => {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[#B59449]/45 bg-[#FCFBF7] text-[#5B1533] transition-colors hover:bg-[#EFE9DA] lg:hidden"
         >
-          {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {mobileOpen ? (
+            <X size={20} aria-hidden="true" />
+          ) : (
+            <Menu size={20} aria-hidden="true" />
+          )}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
           id="mobile-nav-drawer"
@@ -122,11 +121,11 @@ export const Navbar: React.FC = () => {
             ))}
           </ul>
           <a
-            href="#contact"
+            href="#enquire"
             onClick={() => setMobileOpen(false)}
             className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-sm bg-[#5B1533] px-5 text-[0.82rem] font-semibold tracking-[0.16em] text-[#F7F5EF] uppercase transition-colors hover:bg-[#430E25]"
           >
-            Share Event Brief
+            Get a Quote
           </a>
         </nav>
       )}

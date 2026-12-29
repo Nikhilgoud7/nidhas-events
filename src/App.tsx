@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -6,46 +6,115 @@ import { SmoothScroll } from './components/SmoothScroll';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { EventStrip } from './components/EventStrip';
-import { ProofStrip } from './components/ProofStrip';
 import { AboutLeadership } from './components/AboutLeadership';
 import { AboutServices } from './components/AboutServices';
 import { EventsGallery } from './components/EventsGallery';
 import { PlanOfAction } from './components/PlanOfAction';
-import { SocialProof } from './components/SocialProof';
 import { FaqSection } from './components/FaqSection';
 import { BriefComposer } from './components/BriefComposer';
 import { Footer } from './components/Footer';
 import { MobileStickyBar } from './components/MobileStickyBar';
+import { LegalPage } from './components/LegalPage';
+import { getLegalPageByPath } from './data/legalPages';
+import { SITE_URL } from './data/nidhasConfig';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function App() {
-  const appRef = useRef<HTMLDivElement>(null);
+const HOME_TITLE = 'NIDHAS Events — Hyderabad | Your Moments, Our Magic.';
+const HOME_DESCRIPTION =
+  'NIDHAS Events is a Hyderabad-based event management and staffing team supporting organizers, brands, and businesses with trained volunteers, manpower coordination, and practical on-ground support.';
 
+function normalizePath(raw: string): string {
+  const cleaned = raw.split('#')[0].split('?')[0].replace(/\/+$/, '');
+  return cleaned || '/';
+}
+
+interface AppProps {
+  initialPath?: string;
+}
+
+export function App({ initialPath }: AppProps) {
+  const appRef = useRef<HTMLDivElement>(null);
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (initialPath) return normalizePath(initialPath);
+    if (typeof window !== 'undefined') return normalizePath(window.location.pathname);
+    return '/';
+  });
+
+  const activeLegalPage = getLegalPageByPath(currentPath);
+  const isHome = !activeLegalPage;
+
+  // Sync browser back/forward history
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Update per-page document title, meta description & canonical on client navigation
+  useEffect(() => {
+    const title = activeLegalPage ? activeLegalPage.seoTitle : HOME_TITLE;
+    const description = activeLegalPage
+      ? activeLegalPage.seoDescription
+      : HOME_DESCRIPTION;
+    const canonical = activeLegalPage
+      ? `${SITE_URL}${activeLegalPage.path}`
+      : `${SITE_URL}/`;
+
+    document.title = title;
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) descMeta.setAttribute('content', description);
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) canonicalLink.setAttribute('href', canonical);
+  }, [activeLegalPage]);
+
+  const navigate = useCallback((path: string, hash?: string) => {
+    const targetPath = normalizePath(path);
+    const fullUrl = hash && hash !== 'top' ? `${targetPath}#${hash}` : targetPath;
+
+    if (normalizePath(window.location.pathname) !== targetPath) {
+      window.history.pushState({}, '', fullUrl);
+      setCurrentPath(targetPath);
+
+      // Scroll after React renders the destination route
+      window.requestAnimationFrame(() => {
+        if (hash && hash !== 'top') {
+          const el = document.getElementById(hash);
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        ScrollTrigger.refresh();
+      });
+    } else if (hash === 'top' || !hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(hash);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  // Subtle fade & slide section reveals on scroll (home route)
   useGSAP(
     () => {
+      if (!isHome) return;
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-reveal', {
-          y: 20,
-          opacity: 0,
-          duration: 0.72,
-          stagger: 0.07,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-
         gsap.utils.toArray<HTMLElement>('.reveal-block').forEach((el) => {
           gsap.from(el, {
             y: 22,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.62,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: el,
-              start: 'top 87%',
+              start: 'top 88%',
               once: true,
             },
           });
@@ -57,13 +126,13 @@ export function App() {
           gsap.from(items, {
             y: 18,
             opacity: 0,
-            duration: 0.58,
+            duration: 0.55,
             stagger: 0.055,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: container,
-              start: 'top 85%',
+              start: 'top 86%',
               once: true,
             },
           });
@@ -72,7 +141,7 @@ export function App() {
 
       return () => mm.revert();
     },
-    { scope: appRef },
+    { scope: appRef, dependencies: [isHome], revertOnUpdate: true },
   );
 
   return (
@@ -82,36 +151,27 @@ export function App() {
       </a>
 
       <SmoothScroll />
-      <Navbar />
+      <Navbar currentPath={currentPath} onNavigate={navigate} />
 
       <main id="main-content">
-        {/* 1. Hero */}
-        <HeroSection />
-        {/* 1b. Compact Client / Event Wordmark Strip */}
-        <EventStrip />
-        {/* 2. Numeric Proof Strip (hidden until real verified counts are supplied) */}
-        <ProofStrip />
-        {/* 2b. Short About Us / On-Ground Leadership block */}
-        <AboutLeadership />
-        {/* 3. Services as cards (what's included & who it's for) */}
-        <AboutServices />
-        {/* 4. Filterable past events gallery & outcome-focused case studies */}
-        <EventsGallery />
-        {/* 5. How it works: Enquire, Plan, Staff, Execute */}
-        <PlanOfAction />
-        {/* 6. Approved Client Logos & Organizer Testimonials (hidden until real quotes are supplied) */}
-        <SocialProof />
-        {/* 7. FAQ: pricing basis, notice period, areas served */}
-        <FaqSection />
-        {/* 8. Enquiry form with live WhatsApp Message Preview */}
-        <BriefComposer />
+        {activeLegalPage ? (
+          <LegalPage page={activeLegalPage} onNavigate={navigate} />
+        ) : (
+          <>
+            <HeroSection />
+            <EventStrip />
+            <AboutLeadership />
+            <AboutServices />
+            <EventsGallery />
+            <PlanOfAction />
+            <FaqSection />
+            <BriefComposer onOpenPolicy={(path) => navigate(path)} />
+          </>
+        )}
       </main>
 
-      {/* 9. Footer */}
-      <Footer />
-
-      {/* Subtle mobile sticky bottom bar: Get a Quote + WhatsApp */}
-      <MobileStickyBar />
+      <Footer onNavigate={navigate} />
+      {isHome && <MobileStickyBar />}
     </div>
   );
 }

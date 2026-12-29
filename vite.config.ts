@@ -11,7 +11,6 @@ export default defineConfig(({ isSsrBuild }) => ({
       : {
           output: {
             manualChunks: {
-              three: ['three', '@react-three/fiber', '@react-three/drei'],
               motion: ['gsap', '@gsap/react', 'lenis'],
             },
           },

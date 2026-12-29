@@ -9,6 +9,7 @@ export interface ServiceItem {
   description: string;
   included: string[];
   idealFor: string;
+  note?: string;
   isFlexible?: boolean;
 }
 
@@ -27,7 +28,7 @@ export interface CaseStudyItem {
   eyebrow: string;
   locationOrTag: string;
   featured?: boolean;
-  /** Optional compressed on-site photo path (e.g. '/images/events/irc.webp') */
+  /** Used ONLY on TradeIQ card per user instruction (public/images/tradeiq.jpg) */
   imageSrc?: string;
   imageAlt?: string;
   clientNeed: string;
@@ -57,18 +58,17 @@ export const BRAND = {
   name: 'NIDHAS',
   subBrand: 'Events',
   city: 'HYDERABAD',
-  location: 'Hyderabad, Telangana',
-  serviceArea: 'Hyderabad, Telangana',
+  location: 'Hyderabad, Telangana, India',
+  serviceArea: 'Hyderabad, Telangana, India',
   tagline: 'Your Moments, Our Magic.',
   promise: 'One enquiry. One team. Zero stress.',
   descriptor: 'EVENT MANAGEMENT · HYDERABAD',
-  bannerQuote: 'A dependable team for events that matter.',
-  bannerSub: 'EVENT MANAGEMENT & ON-GROUND SUPPORT',
+  primaryContactName: 'DHEV',
   primaryPhoneDisplay: '+91 91829 66271',
   primaryPhoneRaw: '919182966271',
+  secondaryContactName: 'Siddharth',
   secondaryPhoneDisplay: '+91 90325 36030',
   secondaryPhoneRaw: '919032536030',
-  // Update to branded domain email (e.g. hello@nidhasevents.in) once configured
   email: 'nidhasevents@gmail.com',
 } as const;
 
@@ -76,8 +76,8 @@ export const ABOUT = {
   eyebrow: 'ABOUT US · ON-GROUND LEADERSHIP',
   heading: 'Hyderabad Coordinator & Section-Lead Model',
   summaryLines: [
-    'NIDHAS is a Hyderabad-based event management and staffing team built around accountable on-ground execution—from preparation through final wrap.',
-    'Every deployment is led by a dedicated NIDHAS on-site coordinator overseeing briefed section team leads across ticketing, hall, stage, and crowd operations.',
+    'NIDHAS Events is a Hyderabad-based event management and staffing team built around accountable on-ground execution—from preparation through final wrap.',
+    'Every deployment is led by a dedicated on-site coordinator overseeing briefed section team leads across ticketing, hall, stage, and crowd operations.',
     'One enquiry brings the right people and services together, with clear role ownership and immediate escalation so organizers stay focused on their guests.',
   ],
   pillars: [
@@ -97,23 +97,8 @@ export const ABOUT = {
         'Book individual functions or combine services seamlessly around your brief.',
     },
   ] satisfies PillarItem[],
-  whySummary: [
-    {
-      title: 'One Contact',
-      description: 'A single enquiry for people and services.',
-    },
-    {
-      title: 'Trained Teams',
-      description: 'Volunteers briefed against clear roles.',
-    },
-    {
-      title: 'Flexible Scope',
-      description: 'Services arranged around your needs.',
-    },
-  ] satisfies PillarItem[],
 };
 
-// Compact Client / Event Strip directly below Hero
 export const EVENT_STRIP_ITEMS: EventStripItem[] = [
   { name: 'Global Investors Summit', meta: 'Bharat Future City' },
   { name: 'IRC Telangana', meta: 'HITEC City' },
@@ -124,7 +109,7 @@ export const EVENT_STRIP_ITEMS: EventStripItem[] = [
   { name: 'Poultry Expo', meta: 'HITEC City' },
 ];
 
-// Tightened Title Case headings + consistent capitalization across all 8 cards
+// Cleanly numbered 01–06 + Custom Event Support (no Bouncers)
 export const SERVICES: ServiceItem[] = [
   {
     number: '01',
@@ -154,7 +139,7 @@ export const SERVICES: ServiceItem[] = [
     number: '03',
     title: 'Food & Catering Support',
     description:
-      'Structured food arrangements and catering support matched to event scale and service flow.',
+      'Food is prepared by our kitchen partner, which holds FSSAI registration.',
     included: [
       'Food arrangement coordination',
       'Catering support scaled to headcount',
@@ -178,7 +163,7 @@ export const SERVICES: ServiceItem[] = [
     number: '05',
     title: 'Event Photography',
     description:
-      'Event photography coverage delivered through our vetted photography partners and crew.',
+      'Event photography coverage delivered through our available photography partners and crew.',
     included: [
       'Coverage via photography partners',
       'Schedule-aligned crew coordination',
@@ -189,23 +174,12 @@ export const SERVICES: ServiceItem[] = [
     number: '06',
     title: 'Influencer Promotion',
     description:
-      'Creator coordination for pre-event buzz, on-site visibility, and promotional campaigns.',
+      'Creator coordination for pre-event visibility, on-site presence, and promotional campaigns.',
     included: [
       'Influencer sourcing & coordination',
       'Visibility & campaign execution support',
     ],
     idealFor: 'Brand activations, concerts, expos & pop-culture events',
-  },
-  {
-    number: '07',
-    title: 'Bouncers & Support Staff',
-    description:
-      'Disciplined operational and access-control staffing tailored to venue flow and protocol.',
-    included: [
-      'Bouncer & entry-gate arrangements',
-      'Access-control & floor support staff',
-    ],
-    idealFor: 'Corporate events, concerts, summits & high-footfall venues',
   },
   {
     number: '+',
@@ -229,14 +203,14 @@ export const EVENT_CATEGORIES: EventCategory[] = [
   'Entertainment',
 ];
 
-// Confident, outcome-focused agency case studies (add imageSrc / imageAlt when real photos are ready)
+// Only TradeIQ uses public/images/tradeiq.jpg; all other events are clean theme-coloured text cards
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'global-investors-summit',
     number: '01',
     title: 'Global Investors Summit',
     category: 'Government',
-    eyebrow: 'PRESTIGIOUS · GOVERNMENT SUMMIT',
+    eyebrow: 'GOVERNMENT SUMMIT',
     locationOrTag: 'BHARAT FUTURE CITY',
     featured: true,
     clientNeed:
@@ -244,22 +218,22 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     whatWeProvided:
       'Dedicated NIDHAS core ops team embedded within summit event management workflows.',
     result:
-      'Disciplined, high-security summit coordination delivering responsive on-ground execution across assigned duties.',
+      'Responsive on-ground coordination supporting smooth summit operations across assigned duties.',
   },
   {
     id: 'irc-telangana',
     number: '02',
     title: 'IRC Telangana',
     category: 'Government',
-    eyebrow: 'PRESTIGIOUS · STATE GOVERNMENT',
+    eyebrow: 'STATE GOVERNMENT EVENT',
     locationOrTag: 'HITEC CITY · NOVEMBER',
     featured: true,
     clientNeed:
       'Synchronized multi-zone staffing for a state-level November programme hosted at HITEC City.',
     whatWeProvided:
-      'Multi-zone volunteer command spanning ticketing desks, on-ground floor operations, and on-stage assistance.',
+      'Multi-zone volunteer coordination spanning ticketing desks, on-ground floor operations, and on-stage assistance.',
     result:
-      'Cohesive command across entry, floor, and stage zones with uninterrupted programme support.',
+      'Cohesive support across entry, floor, and stage zones throughout the programme.',
   },
   {
     id: 'deccan-serai',
@@ -273,7 +247,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     whatWeProvided:
       'Role-briefed NIDHAS team deployed directly into hotel floor and guest-facing positions.',
     result:
-      'Briefed hospitality floor execution keeping guest flow orderly and service standards seamless.',
+      'Orderly hospitality floor execution and attentive guest flow from arrival to wrap.',
   },
   {
     id: '360-hotel',
@@ -287,7 +261,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     whatWeProvided:
       'Trained hospitality event staff aligned with the venue team across active event areas.',
     result:
-      'Consistent hospitality floor execution and calm, attentive guest flow from arrival to close.',
+      'Consistent hospitality floor execution and calm guest movement throughout the event.',
   },
   {
     id: 'tradeiq',
@@ -296,12 +270,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     category: 'Corporate',
     eyebrow: 'CORPORATE EVENT',
     locationOrTag: 'HYDERABAD',
+    imageSrc: '/images/tradeiq.jpg',
+    imageAlt: 'TradeIQ corporate event supported by NIDHAS Events in Hyderabad',
     clientNeed:
-      'Unified staffing, entry security, and active floor coordination under one accountable team.',
+      'Unified event staffing and active floor coordination under one accountable team.',
     whatWeProvided:
-      'Integrated volunteer manpower, bouncer arrangements, and frontline on-ground assistance.',
+      'Integrated volunteer manpower and frontline on-ground assistance across the event.',
     result:
-      'Single-point execution unifying access control, manpower, and floor coordination cleanly.',
+      'Single-point execution coordinating manpower and event-floor operations smoothly.',
   },
   {
     id: 'hyderabad-comic-con',
@@ -341,7 +317,7 @@ export const HOW_IT_WORKS: ProcessStage[] = [
     summary:
       'Share your event details through one enquiry so we can scope everything clearly.',
     details: [
-      'Confirm event date, venue, expected crowd, and what you expect from NIDHAS.',
+      'Confirm event date, venue, expected crowd, and what you expect from NIDHAS Events.',
     ],
   },
   {
@@ -373,7 +349,7 @@ export const HOW_IT_WORKS: ProcessStage[] = [
     details: [
       'Deploy the team with a NIDHAS on-site coordinator who oversees the deployment.',
       'Section team leads manage their areas (ticketing, hall, stage, crowd support) and report updates to the coordinator.',
-      'If any problem arises, the team lead informs the NIDHAS event coordinator immediately so it can be handled quickly and correctly.',
+      'If any problem arises, the team lead informs the coordinator immediately so it can be handled quickly and correctly.',
     ],
   },
 ];
@@ -382,7 +358,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How is pricing calculated?',
     answer:
-      'Pricing is quoted around your event brief rather than rigid packages. It depends on event scale, date, venue, required headcount, and the services you combine—whether you need trained volunteers alone or additional anchors, bouncers, catering support, photography, or influencer coordination.',
+      'Pricing is quoted around your event brief rather than rigid packages. It depends on event scale, date, venue, required headcount, and the services you combine—whether you need trained volunteers alone or additional anchors, food and catering support, photography, or influencer coordination.',
   },
   {
     question: 'How much notice do you need before an event?',
@@ -392,7 +368,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Which areas do you serve?',
     answer:
-      'NIDHAS Events is based in Hyderabad, Telangana. Past supported events include venues across Hyderabad such as HITEC City and Bharat Future City. Reach out with your venue location to confirm support for nearby areas.',
+      'NIDHAS Events is based in Hyderabad, Telangana, India. Past supported events include venues across Hyderabad such as HITEC City and Bharat Future City. Reach out with your venue location to confirm support for nearby areas.',
   },
   {
     question: 'Can I book a single service or combine multiple services?',
@@ -402,7 +378,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How are volunteers managed on the ground?',
     answer:
-      'Teams deploy with a dedicated NIDHAS on-site coordinator. Section team leads oversee assigned areas (such as ticketing, hall, stage, and crowd support), share updates with the coordinator, and escalate any issue immediately so it is handled quickly and correctly.',
+      'Teams deploy with a dedicated on-site coordinator. Section team leads oversee assigned areas (such as ticketing, hall, stage, and crowd support), share updates with the coordinator, and escalate any issue immediately so it is handled quickly and correctly.',
   },
 ];
 
@@ -416,14 +392,15 @@ export const ENQUIRY_EVENT_TYPES = [
 ];
 
 export interface EnquiryFormState {
-  name: string;
-  phone: string;
   eventType: string;
   eventDate: string;
   city: string;
   staffNeeded: string;
   services: string[];
   notes: string;
+  name: string;
+  phone: string;
+  consent: boolean;
 }
 
 export const SERVICE_CHECKLIST = SERVICES.filter((s) => !s.isFlexible).map(
@@ -437,8 +414,6 @@ export function composeEventBriefMessage(form: EnquiryFormState): string {
     "I'd like to request a quote for my event:",
   ];
 
-  if (form.name.trim()) lines.push(`• Name: ${form.name.trim()}`);
-  if (form.phone.trim()) lines.push(`• Phone: ${form.phone.trim()}`);
   if (form.eventType) lines.push(`• Event Type: ${form.eventType}`);
   if (form.eventDate) lines.push(`• Event Date: ${form.eventDate}`);
   if (form.city.trim()) lines.push(`• City / Venue Area: ${form.city.trim()}`);
@@ -449,6 +424,8 @@ export function composeEventBriefMessage(form: EnquiryFormState): string {
   if (form.notes.trim()) {
     lines.push(`• Notes: ${form.notes.trim()}`);
   }
+  if (form.name.trim()) lines.push(`• Name: ${form.name.trim()}`);
+  if (form.phone.trim()) lines.push(`• Phone: ${form.phone.trim()}`);
 
   lines.push('', 'Please share availability and a quote around this brief.');
   return lines.join('\n');
